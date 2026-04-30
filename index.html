@@ -1,0 +1,2228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AB Capital — GTM System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap"
+        rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        :root {
+            --bg: #f7f5f2;
+            --bg1: #ffffff;
+            --bg2: #f0ede8;
+            --bg3: #e8e4de;
+            --line: rgba(0, 0, 0, 0.08);
+            --line2: rgba(0, 0, 0, 0.14);
+            --text: #1a1816;
+            --text2: #4a4640;
+            --text3: #9a948c;
+            --accent: #e8601a;
+            --accent2: #c04e12;
+            --li: #1a56db;
+            --li-bg: #eef3fd;
+            --li-line: #c3d4f7;
+            --em-bg: #f3f1fe;
+            --em-line: #d0caf8;
+            --em-text: #4338ca;
+            --wa-bg: #edfcf2;
+            --wa-line: #a7f0c0;
+            --wa: #166534;
+            --rd-bg: #fff5ee;
+            --rd-line: #fbd3b0;
+            --rd: #9a3412;
+            --font: 'DM Sans', sans-serif;
+            --mono: 'DM Mono', monospace;
+            --serif: 'Instrument Serif', serif;
+            --r: 10px;
+            --r-lg: 14px;
+        }
+
+        html,
+        body {
+            height: 100%;
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--font);
+            font-size: 14px;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            overflow: hidden
+        }
+
+        #app {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            max-width: 1340px;
+            margin: 0 auto;
+            padding: 18px 28px 0
+        }
+
+        /* HEADER */
+        header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--line);
+            flex-shrink: 0
+        }
+
+        .hd-title {
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: var(--text)
+        }
+
+        .hd-tag {
+            font-family: var(--mono);
+            font-size: 11px;
+            color: var(--accent);
+            margin-top: 3px;
+            letter-spacing: 0.01em
+        }
+
+        .confidential {
+            font-family: var(--mono);
+            font-size: 10px;
+            color: var(--text3);
+            padding: 4px 10px;
+            border: 1px solid var(--line2);
+            border-radius: 4px;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            white-space: nowrap;
+            margin-top: 2px
+        }
+
+        /* TABS NAV */
+        .tabs-nav {
+            display: flex;
+            gap: 0;
+            padding: 10px 0 0;
+            flex-shrink: 0;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .tb {
+            font-family: var(--font);
+            font-size: 13px;
+            font-weight: 400;
+            color: var(--text3);
+            background: none;
+            border: none;
+            padding: 7px 14px 9px;
+            cursor: pointer;
+            position: relative;
+            transition: color .15s;
+            white-space: nowrap
+        }
+
+        .tb:hover {
+            color: var(--text2)
+        }
+
+        .tb.active {
+            color: var(--text);
+            font-weight: 500
+        }
+
+        .tb.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--accent);
+            border-radius: 2px 2px 0 0
+        }
+
+        .tb.li-tab.active::after {
+            background: var(--li)
+        }
+
+        /* PANELS */
+        .tabs-body {
+            flex: 1;
+            overflow: hidden;
+            position: relative;
+            padding-top: 18px
+        }
+
+        .panel {
+            display: none;
+            height: 100%
+        }
+
+        .panel.active {
+            display: flex;
+            flex-direction: column
+        }
+
+        /* FOOTER */
+        footer {
+            flex-shrink: 0;
+            padding: 7px 0 9px;
+            border-top: 1px solid var(--line);
+            display: flex;
+            justify-content: space-between
+        }
+
+        footer span {
+            font-family: var(--mono);
+            font-size: 10px;
+            color: var(--text3);
+            letter-spacing: .03em
+        }
+
+        /* SHARED */
+        .mono-label {
+            font-family: var(--mono);
+            font-size: 10px;
+            letter-spacing: .09em;
+            text-transform: uppercase;
+            color: var(--text3);
+            margin-bottom: 12px
+        }
+
+        .pill {
+            display: inline-block;
+            font-family: var(--mono);
+            font-size: 10px;
+            padding: 2px 8px;
+            border-radius: 20px;
+            border: 1px solid
+        }
+
+        .pill-blue {
+            color: var(--li);
+            border-color: rgba(26, 86, 219, .2);
+            background: var(--li-bg)
+        }
+
+        .pill-orange {
+            color: var(--accent);
+            border-color: rgba(232, 96, 26, .2);
+            background: #fef4ee
+        }
+
+        .pill-green {
+            color: var(--wa);
+            border-color: rgba(22, 101, 52, .2);
+            background: var(--wa-bg)
+        }
+
+        .pill-red {
+            color: var(--rd);
+            border-color: rgba(154, 52, 18, .2);
+            background: var(--rd-bg)
+        }
+
+        /* ── TAB 1: ICP ── */
+        .bento-icp {
+            display: grid;
+            grid-template-columns: 2fr 1.1fr 1.1fr;
+            grid-template-rows: 1fr 1fr;
+            gap: 10px;
+            flex: 1;
+            overflow: hidden
+        }
+
+        .icp-a {
+            grid-column: 1;
+            grid-row: 1/3
+        }
+
+        .icp-b {
+            grid-column: 2;
+            grid-row: 1
+        }
+
+        .icp-c {
+            grid-column: 3;
+            grid-row: 1
+        }
+
+        .icp-d {
+            grid-column: 2/4;
+            grid-row: 2
+        }
+
+        .icp-card {
+            border: 1px solid var(--line2);
+            border-radius: var(--r-lg);
+            padding: 18px 20px;
+            background: var(--bg1);
+            transition: border-color .2s, box-shadow .2s;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden
+        }
+
+        .icp-card:hover {
+            border-color: var(--line2);
+            box-shadow: 0 2px 16px rgba(0, 0, 0, .06)
+        }
+
+        .icp-num {
+            font-family: var(--mono);
+            font-size: 10px;
+            color: var(--text3);
+            letter-spacing: .08em;
+            margin-bottom: 8px
+        }
+
+        .icp-card h3 {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 5px;
+            letter-spacing: -.01em
+        }
+
+        .icp-a h3 {
+            font-size: 17px
+        }
+
+        .icp-desc {
+            font-size: 12.5px;
+            color: var(--text2);
+            line-height: 1.55;
+            flex: 1
+        }
+
+        .icp-a .icp-desc {
+            font-size: 13px
+        }
+
+        .icp-footer {
+            margin-top: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px
+        }
+
+        .icp-meta-label {
+            font-family: var(--mono);
+            font-size: 9.5px;
+            color: var(--text3);
+            text-transform: uppercase;
+            letter-spacing: .08em;
+            display: block;
+            margin-bottom: 2px
+        }
+
+        .icp-meta-val {
+            font-size: 12px;
+            color: var(--text2)
+        }
+
+        .tag-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-top: 6px
+        }
+
+        .icp-a {
+            background: linear-gradient(150deg, #fffcf9 0%, #fff8f3 100%);
+            border-color: rgba(232, 96, 26, .15)
+        }
+
+        .icp-d {
+            background: linear-gradient(135deg, #f6fcf8 0%, #f0faf4 100%);
+            border-color: rgba(22, 101, 52, .12)
+        }
+
+        .icp-d-inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px
+        }
+
+        /* ── TAB 2: CHANNELS ── */
+        .bento-ch {
+            display: grid;
+            grid-template-columns: 5fr 3fr 2fr 2fr;
+            gap: 10px;
+            flex: 1
+        }
+
+        .ch-card {
+            border: 1px solid var(--line2);
+            border-radius: var(--r-lg);
+            padding: 18px;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: box-shadow .2s, border-color .2s
+        }
+
+        .ch-card:hover {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, .08)
+        }
+
+        /* Front content always visible */
+        .ch-front {
+            position: relative;
+            z-index: 1;
+            height: 100%;
+            display: flex;
+            flex-direction: column
+        }
+
+        .ch-badge {
+            font-family: var(--mono);
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: .08em;
+            margin-bottom: 8px
+        }
+
+        .ch-name {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 6px
+        }
+
+        .ch-sub {
+            font-size: 12px;
+            color: var(--text2);
+            line-height: 1.5
+        }
+
+        /* Pros/cons overlay — slides up on hover */
+        .ch-overlay {
+            position: absolute;
+            inset: 0;
+            border-radius: var(--r-lg);
+            padding: 16px;
+            opacity: 0;
+            transform: translateY(8px);
+            transition: opacity .22s, transform .22s;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            gap: 10px;
+            pointer-events: none
+        }
+
+        .ch-card:hover .ch-overlay {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto
+        }
+
+        .pc-group {
+            display: flex;
+            flex-direction: column;
+            gap: 3px
+        }
+
+        .pc-lbl {
+            font-family: var(--mono);
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: .08em;
+            margin-bottom: 2px
+        }
+
+        .pc-item {
+            font-size: 11.5px;
+            line-height: 1.4;
+            display: flex;
+            align-items: flex-start;
+            gap: 5px
+        }
+
+        .pc-dot {
+            flex-shrink: 0;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            margin-top: 6px
+        }
+
+        /* LinkedIn card */
+        .ch-li {
+            background: linear-gradient(160deg, #f0f5ff 0%, #e8effd 100%);
+            border-color: var(--li-line)
+        }
+
+        .ch-li .ch-badge {
+            color: var(--li)
+        }
+
+        .ch-li .ch-overlay {
+            background: linear-gradient(160deg, rgba(240, 245, 255, .97) 0%, rgba(232, 239, 253, .97) 100%)
+        }
+
+        .ch-li .pc-lbl.pro {
+            color: #166534
+        }
+
+        .ch-li .pc-lbl.con {
+            color: #9a3412
+        }
+
+        /* email card */
+        .ch-em {
+            background: linear-gradient(160deg, #f3f1fe 0%, #ede9fd 100%);
+            border-color: var(--em-line)
+        }
+
+        .ch-em .ch-badge {
+            color: var(--em-text)
+        }
+
+        .ch-em .ch-overlay {
+            background: linear-gradient(160deg, rgba(243, 241, 254, .97), rgba(237, 233, 253, .97))
+        }
+
+        .ch-em .pc-lbl.pro {
+            color: #166534
+        }
+
+        .ch-em .pc-lbl.con {
+            color: #9a3412
+        }
+
+        /* whatsapp card */
+        .ch-wa {
+            background: linear-gradient(160deg, #edfcf2 0%, #dcfce7 100%);
+            border-color: var(--wa-line)
+        }
+
+        .ch-wa .ch-badge {
+            color: var(--wa)
+        }
+
+        .ch-wa .ch-overlay {
+            background: linear-gradient(160deg, rgba(237, 252, 242, .97), rgba(220, 252, 231, .97))
+        }
+
+        .ch-wa .pc-lbl.pro {
+            color: #166534
+        }
+
+        .ch-wa .pc-lbl.con {
+            color: #9a3412
+        }
+
+        /* reddit card */
+        .ch-rd {
+            background: linear-gradient(160deg, #fff5ee 0%, #ffeedd 100%);
+            border-color: var(--rd-line)
+        }
+
+        .ch-rd .ch-badge {
+            color: var(--rd)
+        }
+
+        .ch-rd .ch-overlay {
+            background: linear-gradient(160deg, rgba(255, 245, 238, .97), rgba(255, 238, 221, .97))
+        }
+
+        .ch-rd .pc-lbl.pro {
+            color: #166534
+        }
+
+        .ch-rd .pc-lbl.con {
+            color: #9a3412
+        }
+
+        .li-split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 7px;
+            margin-top: 10px
+        }
+
+        .li-split-card {
+            background: rgba(26, 86, 219, .06);
+            border: 1px solid rgba(26, 86, 219, .12);
+            border-radius: 8px;
+            padding: 9px 11px
+        }
+
+        .spl-title {
+            font-family: var(--mono);
+            font-size: 9.5px;
+            color: var(--li);
+            text-transform: uppercase;
+            letter-spacing: .07em;
+            margin-bottom: 3px
+        }
+
+        .spl-title.inbound {
+            color: #5b21b6
+        }
+
+        .li-split-card p {
+            font-size: 11.5px;
+            color: var(--text2);
+            line-height: 1.4
+        }
+
+        /* ── DETAIL TABS (LI, EMAIL, WA+RD) ── */
+        /* Left = selector list, Right = content pane */
+        .detail-wrap {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            gap: 12px;
+            flex: 1;
+            overflow: hidden
+        }
+
+        .detail-wrap.wide {
+            grid-template-columns: 240px 1fr 1fr
+        }
+
+        .selector-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            overflow-y: auto;
+            padding-right: 2px
+        }
+
+        .sel-item {
+            border: 1px solid var(--line2);
+            border-radius: var(--r);
+            background: var(--bg1);
+            cursor: pointer;
+            transition: border-color .15s, box-shadow .15s;
+            overflow: hidden
+        }
+
+        .sel-item:hover {
+            border-color: var(--line2);
+            box-shadow: 0 1px 8px rgba(0, 0, 0, .06)
+        }
+
+        .sel-item.open {
+            border-color: var(--accent);
+            box-shadow: 0 1px 12px rgba(232, 96, 26, .1)
+        }
+
+        .sel-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 11px 14px;
+            user-select: none
+        }
+
+        .sel-head span {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text)
+        }
+
+        .sel-icon {
+            font-size: 16px;
+            color: var(--text3);
+            transition: transform .2s;
+            line-height: 1
+        }
+
+        .sel-item.open .sel-icon {
+            transform: rotate(45deg);
+            color: var(--accent)
+        }
+
+        .sel-body {
+            display: none;
+            padding: 0 14px 12px;
+            font-size: 12px;
+            color: var(--text2);
+            line-height: 1.6
+        }
+
+        .sel-item.open .sel-body {
+            display: block
+        }
+
+        .sel-body ul {
+            padding-left: 14px
+        }
+
+        .sel-body li {
+            margin-bottom: 3px
+        }
+
+        .sel-body p {
+            margin-bottom: 6px
+        }
+
+        .sel-body p:last-child {
+            margin-bottom: 0
+        }
+
+        /* Right content pane */
+        .content-pane {
+            background: var(--bg1);
+            border: 1px solid var(--line2);
+            border-radius: var(--r-lg);
+            padding: 22px 24px;
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: var(--bg3) transparent
+        }
+
+        .content-pane::-webkit-scrollbar {
+            width: 3px
+        }
+
+        .content-pane::-webkit-scrollbar-thumb {
+            background: var(--bg3)
+        }
+
+        .content-pane h2 {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--line)
+        }
+
+        /* cost table */
+        .ct {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 6px
+        }
+
+        .ct tr {
+            border-bottom: 1px solid var(--line)
+        }
+
+        .ct tr:last-child {
+            border-bottom: none
+        }
+
+        .ct td {
+            padding: 9px 4px;
+            font-size: 12px;
+            color: var(--text2);
+            vertical-align: top
+        }
+
+        .ct td:first-child {
+            color: var(--text);
+            font-size: 13px;
+            width: 58%
+        }
+
+        .ct td:last-child {
+            text-align: right;
+            font-family: var(--mono);
+            font-size: 12px;
+            white-space: nowrap
+        }
+
+        .ct .note {
+            font-size: 10.5px;
+            color: var(--text3);
+            display: block;
+            margin-top: 2px
+        }
+
+        .ct .tot td {
+            color: var(--text);
+            font-weight: 600;
+            padding-top: 12px;
+            border-top: 1px solid var(--line2)
+        }
+
+        .ct .tot td:last-child {
+            color: var(--accent)
+        }
+
+        /* ROI */
+        .roi-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-top: 4px
+        }
+
+        .roi-box {
+            border: 1px solid var(--line2);
+            border-radius: var(--r);
+            padding: 12px;
+            background: var(--bg)
+        }
+
+        .roi-box.worst {
+            border-color: #fca5a5;
+            background: #fff5f5
+        }
+
+        .roi-box.base {
+            border-color: #fed7aa;
+            background: #fffbf5
+        }
+
+        .roi-box.best {
+            border-color: #a7f0c0;
+            background: #f0fdf4
+        }
+
+        .roi-lbl {
+            font-family: var(--mono);
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: .08em;
+            margin-bottom: 7px
+        }
+
+        .worst .roi-lbl {
+            color: #dc2626
+        }
+
+        .base .roi-lbl {
+            color: var(--accent)
+        }
+
+        .best .roi-lbl {
+            color: #166534
+        }
+
+        .roi-val {
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--text);
+            line-height: 1
+        }
+
+        .roi-sub {
+            font-size: 10.5px;
+            color: var(--text3);
+            margin-top: 1px;
+            margin-bottom: 6px
+        }
+
+        .roi-assume {
+            font-size: 10.5px;
+            color: var(--text3);
+            line-height: 1.5;
+            padding-top: 8px;
+            border-top: 1px solid var(--line)
+        }
+
+        .roi-note {
+            margin-top: 10px;
+            padding: 10px 12px;
+            background: var(--li-bg);
+            border: 1px solid var(--li-line);
+            border-radius: var(--r);
+            font-size: 11.5px;
+            color: var(--text2);
+            line-height: 1.55
+        }
+
+        /* info box */
+        .info-box {
+            padding: 10px 13px;
+            border-radius: var(--r);
+            font-size: 12px;
+            color: var(--text2);
+            line-height: 1.55;
+            margin-bottom: 12px;
+            border: 1px solid
+        }
+
+        .info-box .ib-label {
+            font-family: var(--mono);
+            font-size: 9.5px;
+            text-transform: uppercase;
+            letter-spacing: .08em;
+            margin-bottom: 4px
+        }
+
+        .ib-li {
+            background: var(--li-bg);
+            border-color: var(--li-line)
+        }
+
+        .ib-li .ib-label {
+            color: var(--li)
+        }
+
+        .ib-em {
+            background: var(--em-bg);
+            border-color: var(--em-line)
+        }
+
+        .ib-em .ib-label {
+            color: var(--em-text)
+        }
+
+        .ib-wa {
+            background: var(--wa-bg);
+            border-color: var(--wa-line)
+        }
+
+        .ib-wa .ib-label {
+            color: var(--wa)
+        }
+
+        .ib-rd {
+            background: var(--rd-bg);
+            border-color: var(--rd-line)
+        }
+
+        .ib-rd .ib-label {
+            color: var(--rd)
+        }
+
+        .ib-neutral {
+            background: var(--bg2);
+            border-color: var(--line2)
+        }
+
+        .ib-neutral .ib-label {
+            color: var(--text3)
+        }
+
+        /* section divider */
+        .sec-div {
+            font-family: var(--mono);
+            font-size: 10px;
+            letter-spacing: .09em;
+            text-transform: uppercase;
+            color: var(--text3);
+            margin: 16px 0 8px;
+            padding-top: 12px;
+            border-top: 1px solid var(--line)
+        }
+
+        /* ── PRICING TAB ── */
+        .pricing-outer {
+            flex: 1;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            overflow-y: auto;
+            padding-bottom: 20px
+        }
+
+        .pricing-inner {
+            width: 100%;
+            max-width: 860px;
+            padding-top: 2px
+        }
+
+        .pt {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 18px
+        }
+
+        .pt thead th {
+            font-family: var(--mono);
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: .08em;
+            color: var(--text3);
+            padding: 0 14px 10px;
+            text-align: left;
+            border-bottom: 1px solid var(--line2)
+        }
+
+        .pt thead th:last-child {
+            text-align: right
+        }
+
+        .pt tbody tr {
+            border-bottom: 1px solid var(--line);
+            transition: background .12s
+        }
+
+        .pt tbody tr.on {
+            background: rgba(26, 86, 219, .03)
+        }
+
+        .pt tbody tr.li-row {
+            background: rgba(26, 86, 219, .04)
+        }
+
+        .pt td {
+            padding: 13px 14px;
+            vertical-align: middle
+        }
+
+        .pt .td-check {
+            width: 44px;
+            vertical-align: top;
+            padding-top: 16px
+        }
+
+        .tog {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            border: 1.5px solid var(--line2);
+            background: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all .15s;
+            flex-shrink: 0;
+            padding: 0
+        }
+
+        .tog.on {
+            background: var(--accent);
+            border-color: var(--accent)
+        }
+
+        .tog.locked {
+            background: var(--li);
+            border-color: var(--li);
+            cursor: default
+        }
+
+        .tog svg {
+            width: 10px;
+            height: 10px;
+            stroke: white;
+            stroke-width: 2.5;
+            fill: none;
+            display: none
+        }
+
+        .tog.on svg,
+        .tog.locked svg {
+            display: block
+        }
+
+        .pt-name {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text)
+        }
+
+        .pt-name.li {
+            color: var(--li)
+        }
+
+        .pt-desc {
+            font-size: 11.5px;
+            color: var(--text3);
+            margin-top: 3px;
+            line-height: 1.5
+        }
+
+        .pt-em-note {
+            font-size: 11px;
+            color: var(--text2);
+            margin-top: 6px;
+            padding: 7px 10px;
+            background: var(--em-bg);
+            border: 1px solid var(--em-line);
+            border-radius: 6px;
+            display: none;
+            line-height: 1.5
+        }
+
+        .pt-em-note.show {
+            display: block
+        }
+
+        .pt-price {
+            text-align: right;
+            font-family: var(--mono);
+            font-size: 14px;
+            color: var(--text);
+            vertical-align: top;
+            padding-top: 16px;
+            white-space: nowrap
+        }
+
+        .pt-inr {
+            display: block;
+            font-size: 11px;
+            color: var(--text3);
+            margin-top: 2px
+        }
+
+        .totals {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 14px
+        }
+
+        .tot-box {
+            border: 1px solid var(--line2);
+            border-radius: var(--r);
+            padding: 16px 18px;
+            background: var(--bg1)
+        }
+
+        .tot-box.hl {
+            border-color: var(--accent);
+            background: #fffaf6
+        }
+
+        .tot-lbl {
+            font-family: var(--mono);
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: .08em;
+            color: var(--text3);
+            margin-bottom: 6px
+        }
+
+        .tot-usd {
+            font-size: 28px;
+            font-weight: 600;
+            letter-spacing: -.02em;
+            color: var(--text)
+        }
+
+        .tot-box.hl .tot-usd {
+            color: var(--accent)
+        }
+
+        .tot-inr {
+            font-family: var(--mono);
+            font-size: 12px;
+            color: var(--text3);
+            margin-top: 2px
+        }
+
+        .pricing-note {
+            padding: 12px 14px;
+            background: var(--bg2);
+            border-radius: var(--r);
+            font-size: 12px;
+            color: var(--text2);
+            line-height: 1.6;
+            border: 1px solid var(--line)
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(6px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        .panel.active .icp-card,
+        .panel.active .ch-card {
+            animation: fadeUp .25s ease both
+        }
+
+        .panel.active .icp-card:nth-child(2),
+        .panel.active .ch-card:nth-child(2) {
+            animation-delay: .05s
+        }
+
+        .panel.active .icp-card:nth-child(3),
+        .panel.active .ch-card:nth-child(3) {
+            animation-delay: .1s
+        }
+
+        .panel.active .icp-card:nth-child(4),
+        .panel.active .ch-card:nth-child(4) {
+            animation-delay: .15s
+        }
+
+        @media(max-width:900px) {
+
+            html,
+            body {
+                overflow: auto
+            }
+
+            .bento-icp,
+            .bento-ch {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .icp-a,
+            .icp-d {
+                grid-column: 1/3
+            }
+
+            .detail-wrap,
+            .detail-wrap.wide {
+                grid-template-columns: 1fr
+            }
+
+            .totals {
+                grid-template-columns: 1fr
+            }
+        }
+
+        /* ── OVERVIEW TAB ── */
+        .ov-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        .ov-metrics {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .ov-metric {
+            background: var(--bg1);
+            border: 1px solid var(--line2);
+            border-radius: var(--r);
+            padding: 14px 16px;
+        }
+
+        .ov-metric-accent {
+            background: linear-gradient(135deg, #f6fcf8 0%, #edfaf3 100%);
+            border-color: var(--wa-line);
+        }
+
+        .ov-m-label {
+            font-family: var(--mono);
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: .08em;
+            color: var(--text3);
+            margin-bottom: 5px;
+        }
+
+        .ov-m-val {
+            font-size: 17px;
+            font-weight: 600;
+            color: var(--text);
+            letter-spacing: -.01em;
+            line-height: 1.2;
+        }
+
+        .ov-metric-accent .ov-m-val {
+            color: var(--wa);
+        }
+
+        .ov-m-sub {
+            font-size: 11.5px;
+            color: var(--text3);
+            margin-top: 3px;
+        }
+
+        .ov-row2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            flex: 1;
+            min-height: 0;
+        }
+
+        .ov-card {
+            background: var(--bg1);
+            border: 1px solid var(--line2);
+            border-radius: var(--r-lg);
+            padding: 18px 20px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .ov-card-title {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--line);
+            letter-spacing: -.01em;
+            flex-shrink: 0;
+        }
+
+        .ov-services {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            overflow-y: auto;
+        }
+
+        .ov-service-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .ov-sg-label {
+            font-family: var(--mono);
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: .08em;
+            color: var(--text3);
+        }
+
+        .ov-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .ov-re {
+            padding-top: 12px;
+            border-top: 1px solid var(--line);
+        }
+
+        .ov-re-note {
+            font-size: 11.5px;
+            color: var(--text3);
+            line-height: 1.5;
+            margin-top: 6px;
+            padding: 8px 10px;
+            background: var(--wa-bg);
+            border: 1px solid var(--wa-line);
+            border-radius: 6px;
+        }
+
+        .ov-adv-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .ov-adv {
+            background: var(--bg2);
+            border: 1px solid var(--line);
+            border-radius: var(--r);
+            padding: 11px 13px;
+        }
+
+        .ov-adv-head {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 3px;
+        }
+
+        .ov-adv-body {
+            font-size: 11.5px;
+            color: var(--text2);
+            line-height: 1.5;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="app">
+
+        <header>
+            <div>
+                <div class="hd-title">AB Capital &mdash; Omnichannel GTM System</div>
+                <div class="hd-tag">// Intent-based outreach. Not spray and pray.</div>
+            </div>
+            <div class="confidential">Strictly Confidential &nbsp;&bull;&nbsp; Bharat &times; Prakhar</div>
+        </header>
+
+        <nav class="tabs-nav">
+            <button class="tb active" onclick="goTab('overview',this)">Overview</button>
+            <button class="tb" onclick="goTab('icp',this)">ICP</button>
+            <button class="tb" onclick="goTab('channels',this)">Channels</button>
+            <button class="tb li-tab" onclick="goTab('linkedin',this)">LinkedIn</button>
+            <button class="tb" onclick="goTab('email',this)">Email</button>
+            <button class="tb" onclick="goTab('wa',this)">WhatsApp + Reddit</button>
+            <button class="tb" onclick="goTab('pricing',this)">Pricing</button>
+        </nav>
+
+        <div class="tabs-body">
+
+            <!-- ══════════════════════════ OVERVIEW ══════════════════════════════════ -->
+            <div class="panel active" id="tab-overview">
+                <div class="ov-wrap">
+
+                    <!-- Row 1: 4 snapshot metrics -->
+                    <div class="ov-metrics">
+                        <div class="ov-metric">
+                            <div class="ov-m-label">Core Service</div>
+                            <div class="ov-m-val">Business Setup</div>
+                            <div class="ov-m-sub">UAE — Mainland, Freezone, Offshore</div>
+                        </div>
+                        <div class="ov-metric">
+                            <div class="ov-m-label">Owner</div>
+                            <div class="ov-m-val">Bharat Bajaj</div>
+                            <div class="ov-m-sub">Indian NRI, FTA-approved Tax Agent</div>
+                        </div>
+                        <div class="ov-metric ov-metric-accent">
+                            <div class="ov-m-label">New Vertical</div>
+                            <div class="ov-m-val">Real Estate</div>
+                            <div class="ov-m-sub">Advisory + Mortgage services</div>
+                        </div>
+                        <div class="ov-metric">
+                            <div class="ov-m-label">Entry Price</div>
+                            <div class="ov-m-val">AED 5,750</div>
+                            <div class="ov-m-sub">Sharjah Freezone (lowest package)</div>
+                        </div>
+                    </div>
+
+                    <!-- Row 2: What they sell + Advantages -->
+                    <div class="ov-row2">
+
+                        <!-- Services -->
+                        <div class="ov-card">
+                            <div class="ov-card-title">What AB Capital Sells</div>
+                            <div class="ov-services">
+                                <div class="ov-service-group">
+                                    <div class="ov-sg-label">Core services</div>
+                                    <div class="ov-tags">
+                                        <span class="pill pill-blue">Company Formation</span>
+                                        <span class="pill pill-blue">Bank Account Opening</span>
+                                        <span class="pill pill-blue">VAT Compliance</span>
+                                        <span class="pill pill-blue">Corporate Tax Advisory</span>
+                                        <span class="pill pill-blue">Accounting &amp; Bookkeeping</span>
+                                        <span class="pill pill-blue">PRO Services</span>
+                                        <span class="pill pill-blue">Tax Residency Certificate</span>
+                                        <span class="pill pill-blue">Business Loans</span>
+                                        <span class="pill pill-blue">Offshore Formation</span>
+                                    </div>
+                                </div>
+                                <div class="ov-service-group ov-re">
+                                    <div class="ov-sg-label" style="color:var(--wa)">New vertical entering now</div>
+                                    <div class="ov-tags">
+                                        <span class="pill pill-green">Real Estate Advisory</span>
+                                        <span class="pill pill-green">Mortgage Advisory</span>
+                                        <span class="pill pill-green">Property Investment Consulting</span>
+                                        <span class="pill pill-green">End-user Purchase Guidance</span>
+                                    </div>
+                                    <div class="ov-re-note">Head of Sales and Mortgage already onboarded. The play:
+                                        business setup clients become real estate clients, and vice versa.</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Advantages -->
+                        <div class="ov-card">
+                            <div class="ov-card-title">Bharat's Edge — What Makes Outreach Convert</div>
+                            <div class="ov-adv-grid">
+                                <div class="ov-adv">
+                                    <div class="ov-adv-head">FTA-approved Tax Agent</div>
+                                    <div class="ov-adv-body">One of few licensed agents in UAE. Credibility no generic
+                                        consultant can match.</div>
+                                </div>
+                                <div class="ov-adv">
+                                    <div class="ov-adv-head">Indian NRI Background</div>
+                                    <div class="ov-adv-body">Speaks the language of Indian entrepreneurs. Cultural trust
+                                        is a conversion shortcut.</div>
+                                </div>
+                                <div class="ov-adv">
+                                    <div class="ov-adv-head">Deutsche Bank, Kraft Heinz, Welspun</div>
+                                    <div class="ov-adv-body">Enterprise track record. Boutique service. Rare
+                                        combination.</div>
+                                </div>
+                                <div class="ov-adv">
+                                    <div class="ov-adv-head">One-stop Shop</div>
+                                    <div class="ov-adv-body">Setup, banking, tax, real estate under one roof.
+                                        Competitors do only one piece.</div>
+                                </div>
+                                <div class="ov-adv">
+                                    <div class="ov-adv-head">Price Match Guarantee</div>
+                                    <div class="ov-adv-body">Removes the #1 objection before it is raised. A powerful
+                                        line in any outreach.</div>
+                                </div>
+                                <div class="ov-adv">
+                                    <div class="ov-adv-head">3-day Bank Account</div>
+                                    <div class="ov-adv-body">Fastest claim in UAE. Concrete, specific, and very
+                                        outreach-friendly.</div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- ═══════════════════════════════ ICP ═════════════════════════════════ -->
+            <div class="panel" id="tab-icp">
+                <div class="mono-label">Who we are targeting</div>
+                <div class="bento-icp" style="flex:1">
+
+                    <div class="icp-card icp-a">
+                        <div class="icp-num">01 / PRIMARY</div>
+                        <h3>Indian NRIs in the Gulf</h3>
+                        <div class="icp-desc">Indian professionals and founders already living in UAE, Saudi Arabia,
+                            Qatar, Kuwait or Bahrain. They want a UAE company, a corporate bank account, and clean tax
+                            structuring. Bharat's background closes the trust gap before a word is said.</div>
+                        <div class="icp-footer">
+                            <div>
+                                <span class="icp-meta-label">Where we reach them</span>
+                                <span class="icp-meta-val">LinkedIn outreach, WhatsApp groups, Indian expat
+                                    communities</span>
+                            </div>
+                            <div>
+                                <span class="icp-meta-label">What we sell</span>
+                                <span class="icp-meta-val">Freezone or Mainland setup, corporate banking, VAT and tax
+                                    compliance</span>
+                            </div>
+                            <div class="tag-row">
+                                <span class="pill pill-blue">Highest conversion</span>
+                                <span class="pill pill-orange">Immediate trust</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="icp-card icp-b">
+                        <div class="icp-num">02 / VOLUME</div>
+                        <h3>India-based Founders Expanding</h3>
+                        <div class="icp-desc">Founders wanting a UAE entity for global billing, fundraising or offshore
+                            structuring. Reached at scale through cold email.</div>
+                        <div class="icp-footer">
+                            <div>
+                                <span class="icp-meta-label">Reach via</span>
+                                <span class="icp-meta-val">Cold email, LinkedIn</span>
+                            </div>
+                            <div class="tag-row"><span class="pill pill-blue">Email primary</span></div>
+                        </div>
+                    </div>
+
+                    <div class="icp-card icp-c">
+                        <div class="icp-num">03 / GROWTH</div>
+                        <h3>Property and Wealth Investors</h3>
+                        <div class="icp-desc">NRIs and expats researching Dubai real estate, offshore structuring or
+                            asset protection. High ticket and a natural cross-sell in both directions.</div>
+                        <div class="icp-footer">
+                            <div>
+                                <span class="icp-meta-label">Reach via</span>
+                                <span class="icp-meta-val">LinkedIn, WhatsApp, content</span>
+                            </div>
+                            <div class="tag-row"><span class="pill pill-green">New vertical</span></div>
+                        </div>
+                    </div>
+
+                    <div class="icp-card icp-d">
+                        <div class="icp-num">04 / RECURRING</div>
+                        <div class="icp-d-inner">
+                            <div>
+                                <h3>Existing Dubai Businesses</h3>
+                                <div class="icp-desc" style="font-size:12px">Operational businesses in Dubai needing
+                                    ongoing accounting, VAT filing and corporate tax compliance. Lower ticket, but
+                                    recurring monthly revenue with near-zero churn.</div>
+                            </div>
+                            <div class="icp-footer">
+                                <div>
+                                    <span class="icp-meta-label">Reach via</span>
+                                    <span class="icp-meta-val">WhatsApp outreach to local businesses</span>
+                                </div>
+                                <div>
+                                    <span class="icp-meta-label">What we sell</span>
+                                    <span class="icp-meta-val">Monthly bookkeeping, VAT returns, annual
+                                        compliance</span>
+                                </div>
+                                <div class="tag-row">
+                                    <span class="pill pill-green">High volume</span>
+                                    <span class="pill pill-orange">Low CAC</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- ══════════════════════════ CHANNELS ═════════════════════════════════ -->
+            <div class="panel" id="tab-channels">
+                <div class="mono-label">Four channels. Hover any card for pros and cons.</div>
+                <div class="bento-ch">
+
+                    <!-- LinkedIn -->
+                    <div class="ch-card ch-li" onclick="goTab('linkedin',document.querySelectorAll('.tb')[2])">
+                        <div class="ch-front">
+                            <div class="ch-badge" style="color:var(--li)">PRIMARY CHANNEL</div>
+                            <div class="ch-name">LinkedIn</div>
+                            <div class="ch-sub">Bharat's personal profile as a systematic outreach engine. Founder-led
+                                authority that no ad budget can replicate.</div>
+                            <div class="li-split">
+                                <div class="li-split-card">
+                                    <div class="spl-title">Outbound</div>
+                                    <p>Targeted DMs to ICP profiles. Connection to conversation to meeting.</p>
+                                </div>
+                                <div class="li-split-card">
+                                    <div class="spl-title inbound">Inbound Flywheel</div>
+                                    <p>Content and playbooks that pull comments, converted into conversations.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="ch-overlay">
+                            <div class="pc-group">
+                                <div class="pc-lbl pro">Pros</div>
+                                <div class="pc-item"><span class="pc-dot" style="background:#166534"></span>Founder
+                                    credibility converts before the call even happens</div>
+                                <div class="pc-item"><span class="pc-dot" style="background:#166534"></span>Outbound and
+                                    inbound compound each other over time</div>
+                                <div class="pc-item"><span class="pc-dot" style="background:#166534"></span>Results
+                                    visible from Week 1. Permanent asset on Bharat's profile.</div>
+                            </div>
+                            <div class="pc-group">
+                                <div class="pc-lbl con">To know</div>
+                                <div class="pc-item"><span class="pc-dot" style="background:#dc2626"></span>Content
+                                    quality drives the flywheel. Daily limits must be respected.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="ch-card ch-em" onclick="goTab('email',document.querySelectorAll('.tb')[3])">
+                        <div class="ch-front">
+                            <div class="ch-badge" style="color:var(--em-text)">PRIMARY CHANNEL</div>
+                            <div class="ch-name">Cold Email</div>
+                            <div class="ch-sub">Scalable, automatable, compounding. Patience in Month 1 builds
+                                infrastructure. Volume from Month 2.</div>
+                        </div>
+                        <div class="ch-overlay">
+                            <div class="pc-group">
+                                <div class="pc-lbl pro">Pros</div>
+                                <div class="pc-item"><span class="pc-dot" style="background:#166534"></span>Highest
+                                    volume at lowest marginal cost once live</div>
+                                <div class="pc-item"><span class="pc-dot" style="background:#166534"></span>Reaches
+                                    India-based founders not active on LinkedIn</div>
+                                <div class="pc-item"><span class="pc-dot" style="background:#166534"></span>Fully
+                                    measurable and A/B testable</div>
+                            </div>
+                            <div class="pc-group">
+                                <div class="pc-lbl con">To know</div>
+                                <div class="pc-item"><span class="pc-dot" style="background:#dc2626"></span>Month 1 is
+                                    infrastructure only. Zero sends until warmup completes.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- WhatsApp -->
+                    <div class="ch-card ch-wa" onclick="goTab('wa',document.querySelectorAll('.tb')[4])">
+                        <div class="ch-front">
+                            <div class="ch-badge" style="color:var(--wa)">SECONDARY</div>
+                            <div class="ch-name">WhatsApp</div>
+                            <div class="ch-sub">Highest open rate of any channel. Targets existing Dubai businesses for
+                                compliance and accounting.</div>
+                        </div>
+                        <div class="ch-overlay">
+                            <div class="pc-group">
+                                <div class="pc-lbl pro">Pros</div>
+                                <div class="pc-item"><span class="pc-dot" style="background:#166534"></span>90%+ open
+                                    rate. Read within minutes.</div>
+                                <div class="pc-item"><span class="pc-dot" style="background:#166534"></span>Low CAC for
+                                    recurring compliance clients</div>
+                            </div>
+                            <div class="pc-group">
+                                <div class="pc-lbl con">To know</div>
+                                <div class="pc-item"><span class="pc-dot" style="background:#dc2626"></span>Different
+                                    ICP than LinkedIn. Scale only on results.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Reddit -->
+                    <div class="ch-card ch-rd" onclick="goTab('wa',document.querySelectorAll('.tb')[4])">
+                        <div class="ch-front">
+                            <div class="ch-badge" style="color:var(--rd)">LONG TERM</div>
+                            <div class="ch-name">Reddit</div>
+                            <div class="ch-sub">Reputation and SEO compounding. Answers rank on Google and appear in AI
+                                search results permanently.</div>
+                        </div>
+                        <div class="ch-overlay">
+                            <div class="pc-group">
+                                <div class="pc-lbl pro">Pros</div>
+                                <div class="pc-item"><span class="pc-dot" style="background:#166534"></span>Every answer
+                                    is a permanent searchable asset</div>
+                                <div class="pc-item"><span class="pc-dot" style="background:#166534"></span>Appears in
+                                    Google and AI search tools over time</div>
+                            </div>
+                            <div class="pc-group">
+                                <div class="pc-lbl con">To know</div>
+                                <div class="pc-item"><span class="pc-dot" style="background:#dc2626"></span>3 months
+                                    before visible impact. Cannot be rushed or automated.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- ══════════════════════════ LINKEDIN ═════════════════════════════════ -->
+            <div class="panel" id="tab-linkedin">
+                <div class="detail-wrap">
+
+                    <!-- Left selector -->
+                    <div class="selector-list">
+
+                        <div class="sel-item" onclick="selOpen(this,'li-out')">
+                            <div class="sel-head"><span>Outbound Pipeline</span><span class="sel-icon">+</span></div>
+                            <div class="sel-body">
+                                <ul>
+                                    <li>25 targeted connection requests daily from Bharat's personal profile</li>
+                                    <li>Leads sourced from LinkedIn search, events, groups, post commenters and post
+                                        likers</li>
+                                    <li>On acceptance, a value-first message sequence begins</li>
+                                    <li>Replies handled and qualified. Interested leads booked into Bharat's calendar.
+                                    </li>
+                                    <li>Follow-up sequences run until a reply or a clear no</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="sel-item" onclick="selOpen(this,'li-inb')">
+                            <div class="sel-head"><span>Inbound Flywheel</span><span class="sel-icon">+</span></div>
+                            <div class="sel-body">
+                                <p>2 to 3 posts per week on Bharat's profile. Topics built for the ICP:</p>
+                                <ul>
+                                    <li>UAE company setup checklist 2026</li>
+                                    <li>How Indian founders reduce tax with a UAE structure</li>
+                                    <li>Freezone vs Mainland: the real difference</li>
+                                    <li>Dubai property for NRIs: mortgage options and legal structure</li>
+                                    <li>3-day corporate bank account in UAE</li>
+                                </ul>
+                                <p style="margin-top:8px">Each post ends with a resource offer. Commenters receive the
+                                    playbook as a DM. The playbook builds trust and carries the soft offer. Posts also
+                                    shared directly as a soft DM to connections showing intent signals.</p>
+                            </div>
+                        </div>
+
+                        <div class="sel-item" onclick="selOpen(this,'li-leads')">
+                            <div class="sel-head"><span>Lead Sources</span><span class="sel-icon">+</span></div>
+                            <div class="sel-body">
+                                <ul>
+                                    <li>LinkedIn keyword searches: title Founder, Director, MD + location GCC</li>
+                                    <li>LinkedIn Events: attendees of UAE business and NRI finance events</li>
+                                    <li>LinkedIn Groups: UAE entrepreneurship and expat business groups</li>
+                                    <li>Post commenters on competitor and adjacent accounts</li>
+                                    <li>Followers of FTA-related and UAE business profiles</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="sel-item" onclick="selOpen(this,'li-report')">
+                            <div class="sel-head"><span>Reporting</span><span class="sel-icon">+</span></div>
+                            <div class="sel-body">
+                                <p>Weekly update covering connections sent, acceptance rate, replies received, active
+                                    conversations and meetings booked. Simple, clear, no noise.</p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Right pane -->
+                    <div class="content-pane">
+                        <h2>Cost Breakdown</h2>
+                        <table class="ct">
+                            <tr>
+                                <td>Outreach execution<span class="note">DM sequences, reply handling, lead
+                                        qualification, meeting booking</span></td>
+                                <td>$60 / mo</td>
+                            </tr>
+                            <tr>
+                                <td>Content and conversion funnel<span class="note">Content calendar, posting, playbook
+                                        creation, lead magnet design, comment-to-DM conversion</span></td>
+                                <td>$60 / mo</td>
+                            </tr>
+                            <tr>
+                                <td>Prospecting and automation tools<span class="note">Lead discovery, profile
+                                        enrichment, personalised connection requests, automated follow-ups</span></td>
+                                <td>$80 / mo</td>
+                            </tr>
+                            <tr class="tot">
+                                <td>Total Monthly</td>
+                                <td>$200 <span style="color:var(--text3);font-size:10.5px">/ &#8377;18,964</span></td>
+                            </tr>
+                        </table>
+
+                        <div class="sec-div">ROI Scenarios</div>
+                        <div class="roi-grid">
+                            <div class="roi-box worst">
+                                <div class="roi-lbl">Worst Case</div>
+                                <div class="roi-val">3</div>
+                                <div class="roi-sub">meetings / month</div>
+                                <div class="roi-val" style="font-size:18px">1</div>
+                                <div class="roi-sub">deal closed</div>
+                                <div class="roi-assume">25% acceptance, 8% reply rate, 15% booking rate. 1 in 3 meetings
+                                    closes.</div>
+                            </div>
+                            <div class="roi-box base">
+                                <div class="roi-lbl">Base Case</div>
+                                <div class="roi-val">7</div>
+                                <div class="roi-sub">meetings / month</div>
+                                <div class="roi-val" style="font-size:18px">2</div>
+                                <div class="roi-sub">deals closed</div>
+                                <div class="roi-assume">32% acceptance, 12% reply rate, 18% booking. 1 in 3 meetings
+                                    closes.</div>
+                            </div>
+                            <div class="roi-box best">
+                                <div class="roi-lbl">Best Case</div>
+                                <div class="roi-val">15</div>
+                                <div class="roi-sub">meetings / month</div>
+                                <div class="roi-val" style="font-size:18px">4</div>
+                                <div class="roi-sub">deals closed</div>
+                                <div class="roi-assume">40% acceptance, 18% reply rate, 22% booking. Inbound flywheel
+                                    active.</div>
+                            </div>
+                        </div>
+                        <div class="roi-note">At worst case, 1 freezone setup (avg AED 8,000) covers <strong>3x the
+                                monthly cost</strong>. A single real estate transaction covers the entire program for
+                            several months.</div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- ════════════════════════════ EMAIL ══════════════════════════════════ -->
+            <div class="panel" id="tab-email">
+                <div class="detail-wrap">
+
+                    <div class="selector-list">
+
+                        <div class="info-box ib-em" style="margin-bottom:0">
+                            <div class="ib-label">Infrastructure first</div>
+                            Email outreach is not instant. Month 1 builds the foundation. Rushing means landing in spam.
+                            The patience in Month 1 is what makes Month 2 and beyond compounding and reliable.
+                        </div>
+
+                        <div class="sel-item" onclick="selOpen(this,'em-m1')">
+                            <div class="sel-head"><span>Month 1 — Setup and Warmup</span><span class="sel-icon">+</span>
+                            </div>
+                            <div class="sel-body">
+                                <ul>
+                                    <li>Two secondary sending domains purchased and configured</li>
+                                    <li>SPF, DKIM and DMARC records set up on both domains</li>
+                                    <li>4 Google Workspace mailboxes created across the two domains</li>
+                                    <li>All 4 mailboxes enter a 3-week automated warmup to build sender reputation</li>
+                                    <li>Lead list for Month 2 prepared in parallel</li>
+                                    <li>Email sequences and copy written and tested during warmup</li>
+                                </ul>
+                                <p style="margin-top:6px;color:var(--text3);font-size:11px">Zero cold sends in Month 1.
+                                    The infrastructure is the output of Month 1.</p>
+                            </div>
+                        </div>
+
+                        <div class="sel-item" onclick="selOpen(this,'em-m2')">
+                            <div class="sel-head"><span>Month 2 Onwards</span><span class="sel-icon">+</span></div>
+                            <div class="sel-body">
+                                <ul>
+                                    <li>4 mailboxes x 25 to 30 emails per day = ~100 emails per day, ~2,500 per month
+                                    </li>
+                                    <li>3-step personalised sequence per lead. Stops automatically on reply.</li>
+                                    <li>A/B testing on subject lines and openers every 2 weeks</li>
+                                    <li>All replies handled. Leads qualified and booked into meetings.</li>
+                                    <li>Scales by adding more domains and mailboxes</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="sel-item" onclick="selOpen(this,'em-leads')">
+                            <div class="sel-head"><span>Lead Pipeline</span><span class="sel-icon">+</span></div>
+                            <div class="sel-body">
+                                <ul>
+                                    <li>Leads scraped from LinkedIn searches filtered by title and geography</li>
+                                    <li>Company domain discovered, email combinations generated per lead</li>
+                                    <li>Each email verified before entering the sequence</li>
+                                    <li>Fully automated pipeline from LinkedIn profile to verified inbox</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="content-pane">
+                        <h2>Cost Breakdown</h2>
+
+                        <div
+                            style="font-family:var(--mono);font-size:10px;color:var(--em-text);text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px">
+                            Month 1 — Setup</div>
+                        <table class="ct">
+                            <tr>
+                                <td>Domain purchase x2 (one-time)<span class="note">Secondary sending domains, separate
+                                        from abcapital.ae</span></td>
+                                <td>~$20</td>
+                            </tr>
+                            <tr>
+                                <td>Business email hosting — 4 mailboxes<span class="note">Google Workspace via
+                                        authorised reseller</span></td>
+                                <td>~$10 / mo</td>
+                            </tr>
+                            <tr>
+                                <td>Email sending and warmup platform<span class="note">Automated warmup, sequencing,
+                                        reply detection</span></td>
+                                <td>$50/ mo</td>
+                            </tr>
+                            <tr>
+                                <td>One time Setup Cost<span class="note">One-time charges</span></td>
+                                <td>$20</td>
+                            </tr>
+                            <tr class="tot">
+                                <td>Month 1 Total</td>
+                                <td>$100 <span style="color:var(--text3);font-size:10.5px">/ &#8377;8,533</span></td>
+                            </tr>
+                        </table>
+
+                        <div
+                            style="font-family:var(--mono);font-size:10px;color:var(--em-text);text-transform:uppercase;letter-spacing:.07em;margin:16px 0 8px">
+                            Month 2+ — Ongoing</div>
+                        <table class="ct">
+                            <tr>
+                                <td>Outreach execution<span class="note">Prospecting, copywriting, A/B testing, reply
+                                        handling, meeting booking</span></td>
+                                <td>$50 / mo</td>
+                            </tr>
+                            <tr>
+                                <td>All tools combined<span class="note">Lead extraction, enrichment, verification,
+                                        email hosting, sending platform</span></td>
+                                <td>$150 / mo</td>
+                            </tr>
+                            <tr class="tot">
+                                <td>Monthly from Month 2</td>
+                                <td>$200 <span style="color:var(--text3);font-size:10.5px">/ &#8377;18,964</span></td>
+                            </tr>
+                        </table>
+
+                        <div class="sec-div">ROI Scenarios (from Month 2)</div>
+                        <div class="roi-grid">
+                            <div class="roi-box worst">
+                                <div class="roi-lbl">Worst Case</div>
+                                <div class="roi-val">5</div>
+                                <div class="roi-sub">meetings / month</div>
+                                <div class="roi-val" style="font-size:18px">1</div>
+                                <div class="roi-sub">deal closed</div>
+                                <div class="roi-assume">2% reply rate on 2,500 emails. 40% of replies become meetings.
+                                </div>
+                            </div>
+                            <div class="roi-box base">
+                                <div class="roi-lbl">Base Case</div>
+                                <div class="roi-val">10</div>
+                                <div class="roi-sub">meetings / month</div>
+                                <div class="roi-val" style="font-size:18px">2</div>
+                                <div class="roi-sub">deals closed</div>
+                                <div class="roi-assume">3.5% reply rate. 50% of replies become meetings.</div>
+                            </div>
+                            <div class="roi-box best">
+                                <div class="roi-lbl">Best Case</div>
+                                <div class="roi-val">20</div>
+                                <div class="roi-sub">meetings / month</div>
+                                <div class="roi-val" style="font-size:18px">4</div>
+                                <div class="roi-sub">deals closed</div>
+                                <div class="roi-assume">5% reply rate. Strong copy, sequences refined over 4 weeks.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- ══════════════════════ WHATSAPP + REDDIT ════════════════════════════ -->
+            <div class="panel" id="tab-wa">
+                <div class="detail-wrap" style="grid-template-columns:240px 1fr 1fr">
+
+                    <div class="selector-list">
+
+                        <div class="sel-item" onclick="selOpen(this,'wa-how')">
+                            <div class="sel-head"><span>WhatsApp — How it works</span><span class="sel-icon">+</span>
+                            </div>
+                            <div class="sel-body">
+                                <ul>
+                                    <li>Leads sourced from Google Maps: businesses operating in Dubai across sectors
+                                    </li>
+                                    <li>20 messages per day. Conversational opener, not a broadcast.</li>
+                                    <li>Follow-up handled personally. Warm leads moved to a call.</li>
+                                    <li>Scales with additional numbers only when results are proven.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="sel-item" onclick="selOpen(this,'rd-how')">
+                            <div class="sel-head"><span>Reddit — How it works</span><span class="sel-icon">+</span>
+                            </div>
+                            <div class="sel-body">
+                                <ul>
+                                    <li>One account, genuine participation. No shortcuts.</li>
+                                    <li>Target: r/digitalnomad, r/UAE, r/IndiaInvestments, r/DubaiExpats, r/expats</li>
+                                    <li>Answer questions about UAE setup, NRI tax, Dubai banking 3 to 5 times per week
+                                    </li>
+                                    <li>Karma building takes 4 to 12 weeks before full posting access</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="sel-item" onclick="selOpen(this,'rd-why')">
+                            <div class="sel-head"><span>Reddit — Why it matters in 2026</span><span
+                                    class="sel-icon">+</span></div>
+                            <div class="sel-body">
+                                <p>AI search tools (ChatGPT, Perplexity, Google AI Overviews) increasingly surface
+                                    Reddit answers. A well-written answer from Bharat's account today becomes a
+                                    permanent brand presence in AI-generated responses about UAE company setup. This
+                                    cannot be bought quickly.</p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- WhatsApp pane -->
+                    <div class="content-pane">
+                        <h2>WhatsApp</h2>
+                        <div class="info-box ib-wa">
+                            <div class="ib-label">Intent</div>
+                            Different ICP, different intent. Targets existing operational businesses in Dubai needing
+                            ongoing compliance. High open rate, low cost, recurring revenue if converted.
+                        </div>
+                        <table class="ct">
+                            <tr>
+                                <td>Lead sourcing from local business directories</td>
+                                <td>$20 / mo</td>
+                            </tr>
+                            <tr>
+                                <td>Outreach, follow-up and conversion<span class="note">Number setup, daily messaging,
+                                        conversations, meeting booking</span></td>
+                                <td>$30 / mo</td>
+                            </tr>
+                            <tr class="tot">
+                                <td>Total Monthly</td>
+                                <td>$50 <span style="color:var(--text3);font-size:10.5px">/ &#8377;4,741</span></td>
+                            </tr>
+                        </table>
+                        <div class="sec-div">ROI Estimate</div>
+                        <div class="roi-grid">
+                            <div class="roi-box worst">
+                                <div class="roi-lbl">Worst</div>
+                                <div class="roi-val">3</div>
+                                <div class="roi-sub">meetings / mo</div>
+                                <div class="roi-assume">10% reply on 500 msgs. 60% become meetings.</div>
+                            </div>
+                            <div class="roi-box base">
+                                <div class="roi-lbl">Base</div>
+                                <div class="roi-val">6</div>
+                                <div class="roi-sub">meetings / mo</div>
+                                <div class="roi-assume">20% reply rate. WhatsApp open rate works in our favour.</div>
+                            </div>
+                            <div class="roi-box best">
+                                <div class="roi-lbl">Best</div>
+                                <div class="roi-val">12</div>
+                                <div class="roi-sub">meetings / mo</div>
+                                <div class="roi-assume">25% reply rate. Scaling to 2 numbers mid-month.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Reddit pane -->
+                    <div class="content-pane">
+                        <h2>Reddit</h2>
+                        <div class="info-box ib-rd">
+                            <div class="ib-label">Intent</div>
+                            Not a lead gen channel. A reputation and SEO channel. Every answer posted ranks on Google
+                            and starts appearing in AI search tools. Built gradually, pays permanently.
+                        </div>
+                        <table class="ct">
+                            <tr>
+                                <td>Account management and content<span class="note">15 to 20 minutes per day. Genuine
+                                        answers, no automation.</span></td>
+                                <td>$50 / mo</td>
+                            </tr>
+                            <tr>
+                                <td>Tools</td>
+                                <td>$0</td>
+                            </tr>
+                            <tr class="tot">
+                                <td>Total Monthly</td>
+                                <td>$50 <span style="color:var(--text3);font-size:10.5px">/ &#8377;4,741</span></td>
+                            </tr>
+                        </table>
+                        <div class="info-box ib-neutral" style="margin-top:14px">
+                            <div class="ib-label">Timeline</div>
+                            No meetings expected in Month 1 or 2. SEO impact visible at 60 to 90 days. First organic
+                            inbound at 90 days plus. This is set clearly upfront so there is no ambiguity.
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- ══════════════════════════ PRICING ══════════════════════════════════ -->
+            <div class="panel" id="tab-pricing">
+                <div class="pricing-outer">
+                    <div class="pricing-inner">
+                        <div class="mono-label">Select channels. Totals update automatically.</div>
+
+                        <table class="pt">
+                            <thead>
+                                <tr>
+                                    <th style="width:44px"></th>
+                                    <th>Channel</th>
+                                    <th style="text-align:right">Monthly</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="li-row on">
+                                    <td class="td-check">
+                                        <button class="tog locked"><svg viewBox="0 0 12 10">
+                                                <polyline points="1,5 4,8 11,1" />
+                                            </svg></button>
+                                    </td>
+                                    <td>
+                                        <div class="pt-name li">LinkedIn Outreach</div>
+                                        <div class="pt-desc">Outbound DM pipeline + content flywheel + lead magnets.
+                                            Bharat's profile as the conversion engine.</div>
+                                    </td>
+                                    <td class="pt-price">$200<span class="pt-inr">&#8377;18,964</span></td>
+                                </tr>
+                                <tr id="row-em">
+                                    <td class="td-check">
+                                        <button class="tog" id="tog-em" onclick="toggle('em')"><svg viewBox="0 0 12 10">
+                                                <polyline points="1,5 4,8 11,1" />
+                                            </svg></button>
+                                    </td>
+                                    <td>
+                                        <div class="pt-name">Cold Email Outreach</div>
+                                        <div class="pt-desc">Full outreach pipeline. Lead generation, personalised
+                                            sequences, reply handling, meeting booking.</div>
+                                        <div class="pt-em-note" id="em-note">Month 1 includes one-time infrastructure
+                                            setup (domains + configuration). Monthly cost from Month 2 is $200.</div>
+                                    </td>
+                                    <td class="pt-price">$200<span class="pt-inr">&#8377;18,964</span></td>
+                                </tr>
+                                <tr id="row-wa">
+                                    <td class="td-check">
+                                        <button class="tog" id="tog-wa" onclick="toggle('wa')"><svg viewBox="0 0 12 10">
+                                                <polyline points="1,5 4,8 11,1" />
+                                            </svg></button>
+                                    </td>
+                                    <td>
+                                        <div class="pt-name">WhatsApp Outreach</div>
+                                        <div class="pt-desc">Targets existing Dubai businesses for compliance and
+                                            accounting. Low CAC, recurring revenue segment.</div>
+                                    </td>
+                                    <td class="pt-price">$50<span class="pt-inr">&#8377;4,741</span></td>
+                                </tr>
+                                <tr id="row-rd">
+                                    <td class="td-check">
+                                        <button class="tog" id="tog-rd" onclick="toggle('rd')"><svg viewBox="0 0 12 10">
+                                                <polyline points="1,5 4,8 11,1" />
+                                            </svg></button>
+                                    </td>
+                                    <td>
+                                        <div class="pt-name">Reddit — Reputation Building</div>
+                                        <div class="pt-desc">Long-term SEO and brand presence. 3-month horizon. No
+                                            meetings expected before Month 3.</div>
+                                    </td>
+                                    <td class="pt-price">$50<span class="pt-inr">&#8377;4,741</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="totals">
+                            <div class="tot-box hl">
+                                <div class="tot-lbl">Month 1 Total Investment</div>
+                                <div class="tot-usd" id="m1-usd">$200</div>
+                                <div class="tot-inr" id="m1-inr">&#8377;18,964</div>
+                            </div>
+                            <div class="tot-box">
+                                <div class="tot-lbl">Monthly from Month 2</div>
+                                <div class="tot-usd" id="m2-usd">$200</div>
+                                <div class="tot-inr" id="m2-inr">&#8377;18,964</div>
+                            </div>
+                        </div>
+
+                        <div class="pricing-note">LinkedIn is the core channel and is always included. Email, WhatsApp
+                            and Reddit can be added now or at any point. Each channel is independent and can be paused
+                            or removed without affecting others.</div>
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- /tabs-body -->
+
+        <footer>
+            <span>1 USD = 94.82 INR &nbsp;&bull;&nbsp; Rate as of April 2026</span>
+            <span>All costs in USD & INR.</span>
+        </footer>
+    </div>
+
+    <script>
+        // Tab switching
+        function goTab(id, btn) {
+            document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.tb').forEach(b => b.classList.remove('active'));
+            document.getElementById('tab-' + id).classList.add('active');
+            if (btn) btn.classList.add('active');
+        }
+
+        // Selector: one open at a time
+        function selOpen(item, key) {
+            const list = item.closest('.selector-list');
+            list.querySelectorAll('.sel-item').forEach(i => {
+                if (i !== item) i.classList.remove('open');
+            });
+            item.classList.toggle('open');
+        }
+
+        // Pricing toggles
+        // em: m2 price = 200, m1 extra = 100 (making total 300)
+        // wa: 50, rd: 50
+        const cfg = {
+            em: { m2: 200, m1extra: -100, inr2: 18964, inr1e: -9482 },
+            wa: { m2: 50, m1extra: 0, inr2: 4741, inr1e: 0 },
+            rd: { m2: 50, m1extra: 0, inr2: 4741, inr1e: 0 }
+        };
+        const on = { em: false, wa: false, rd: false };
+
+        function toggle(ch) {
+            on[ch] = !on[ch];
+            document.getElementById('tog-' + ch).classList.toggle('on', on[ch]);
+            document.getElementById('row-' + ch).classList.toggle('on', on[ch]);
+            if (ch === 'em') {
+                document.getElementById('em-note').classList.toggle('show', on[ch]);
+            }
+            recalc();
+        }
+
+        function recalc() {
+            let m2 = 200, m1e = 0, inr2 = 18964, inr1e = 0;
+            for (const ch of ['em', 'wa', 'rd']) {
+                if (on[ch]) {
+                    m2 += cfg[ch].m2;
+                    m1e += cfg[ch].m1extra;
+                    inr2 += cfg[ch].inr2;
+                    inr1e += cfg[ch].inr1e;
+                }
+            }
+            const m1 = m2 + m1e;
+            const inr1 = inr2 + inr1e;
+            document.getElementById('m1-usd').textContent = '$' + m1;
+            document.getElementById('m1-inr').textContent = '\u20B9' + inr1.toLocaleString('en-IN');
+            document.getElementById('m2-usd').textContent = '$' + m2;
+            document.getElementById('m2-inr').textContent = '\u20B9' + inr2.toLocaleString('en-IN');
+        }
+    </script>
+</body>
+
+</html>
