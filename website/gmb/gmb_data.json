@@ -1,0 +1,66 @@
+{
+  "business_name": "AB Capital Services FZE",
+  "extraction_method": "Web search and third-party directory aggregation",
+  "extraction_date": "2026-05-07",
+  "google_rating": "Not directly extractable (Google Maps blocked automated extraction)",
+  "total_review_count": "Not directly extractable",
+  "clutch_rating": {
+    "score": "5.0 out of 5.0",
+    "total_reviews": 1,
+    "review_details": [
+      {
+        "reviewer": "CEO, Digital Marketing Agency",
+        "company": "Digital Marketing Agency (Advertising & Marketing, 1-10 employees)",
+        "date": "October 4, 2024",
+        "service": "Financial Consulting / Bank Account Opening",
+        "project_period": "July - August 2024",
+        "ratings": {
+          "overall": "5.0",
+          "quality": "5.0",
+          "schedule": "5.0",
+          "cost": "5.0",
+          "willing_to_refer": "5.0"
+        },
+        "quote": "I highly recommend their services to any business looking for a reliable and effective partner in banking",
+        "summary": "Bank account opening advisory — bank selection, documentation, KYC compliance. Praised for timely delivery, responsiveness, UAE banking expertise, and personalized approach."
+      }
+    ]
+  },
+  "website_embedded_reviews": [
+    "One the best business setup provider I have ever seen",
+    "AB Capital staff is very professional, supportive and kind",
+    "Extremely positive and successful experience",
+    "Were very prompt and guided me correctly",
+    "Garima completing processes successfully in record time and no hiccups"
+  ],
+  "business_categories": [
+    "Business Setup Consultant",
+    "Accounting Firm",
+    "Tax Advisory",
+    "Corporate Banking Services",
+    "Company Formation"
+  ],
+  "address": "Office No 404, Al Tawhidi Building, Bank Street, Bur Dubai, UAE",
+  "phone": ["+971 585699300", "+971 585619500", "+971-523655193", "+971-585857119"],
+  "email": "info@abcapital.ae",
+  "whatsapp": "+971585699300",
+  "website": "https://abcapital.ae",
+  "hours_of_operation": "Not found in extracted data",
+  "photos_count": "Not extractable",
+  "qa_section": "Not extractable",
+  "performance_data_from_search": {
+    "companies_formed_2025": "100+ (70+ free zone, 30+ mainland, 3 offshore)",
+    "audit_reports_delivered_2025": "50+",
+    "corporate_tax_registrations_completed_2025": "300+",
+    "business_bank_accounts_opened_total": "1,950+",
+    "accounts_opened_may_2025": "60+",
+    "fastest_batch": "20+ accounts in 2 working days"
+  },
+  "related_entities": {
+    "ab_capital_uk": "abcapitaluk.com (inferred)",
+    "ab_capital_global": "abcapitalglobal.com",
+    "license": "1543 from SRTIP Sharjah",
+    "trn": "104126416700003"
+  },
+  "notes": "Direct Google Maps scraping was not possible due to JavaScript rendering requirements. Data compiled from Clutch.co profile, HiDubai listing, website-embedded reviews, and web search results."
+}

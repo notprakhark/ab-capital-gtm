@@ -1,0 +1,150 @@
+{
+  "total_blog_posts_in_sitemap": 200,
+  "posts_scraped": 8,
+  "blog_posts": [
+    {
+      "url": "https://abcapital.ae/accounting-for-small-business-in-dubai-a-guide/",
+      "title": "Why you need Accounting for Small Business in Dubai? A Guide",
+      "date": "February 20, 2025",
+      "primary_topic": "Importance of accounting for Dubai SMEs",
+      "key_points": [
+        "Accounting is required for UAE legal compliance",
+        "Facilitates VAT and corporate tax compliance",
+        "Attracts investors and lenders",
+        "Prevents fraud and mismanagement",
+        "Recommends QuickBooks, Zoho Books, or Xero",
+        "Links to AB Capital consultation as next step"
+      ],
+      "cta": "Schedule a Free Call with AB Capital Dubai"
+    },
+    {
+      "url": "https://abcapital.ae/vat-registration-and-deregistration-in-uae/",
+      "title": "VAT Registration and Deregistration in UAE: Common Mistakes That Are Costing Businesses Thousands in 2026",
+      "date": "March 30, 2026",
+      "primary_topic": "15 common VAT mistakes businesses make in UAE",
+      "key_points": [
+        "Mandatory registration threshold: AED 375,000",
+        "Voluntary registration from AED 187,500",
+        "15 specific mistakes covered across registration, filing, and deregistration",
+        "Late registration penalty: AED 20,000",
+        "Late deregistration: AED 1,000/month up to AED 10,000",
+        "Non-compliant invoices: AED 5,000 per invoice",
+        "Late VAT filing: AED 1,000-2,000 per return",
+        "FTA voluntary disclosure: 5% penalty if within 12 months, 40% after 48-60 months",
+        "Trade license cancellation does NOT automatically trigger VAT deregistration"
+      ],
+      "cta": "Contact AB Capital for VAT compliance"
+    },
+    {
+      "url": "https://abcapital.ae/is-vat-and-corporate-tax-the-same/",
+      "title": "Is VAT and Corporate Tax the Same? Let's Set the Record Straight in 2025",
+      "date": "February 28, 2025",
+      "primary_topic": "Explaining the difference between VAT and corporate tax for UAE businesses",
+      "key_points": [
+        "VAT: 5% consumption tax on goods/services at every stage",
+        "Corporate Tax: 9% direct tax on profits above AED 375,000",
+        "VAT is transaction-based; corporate tax is annual",
+        "Both collected by FTA",
+        "Businesses may owe both taxes simultaneously"
+      ],
+      "cta": "Contact AB Capital for compliance"
+    },
+    {
+      "url": "https://abcapital.ae/how-to-reduce-your-corporate-tax-liability-in-dubai/",
+      "title": "How to Reduce Your Corporate Tax Liability in Dubai Legally",
+      "date": "September 26, 2025",
+      "primary_topic": "7 legal strategies to minimize UAE corporate tax",
+      "key_points": [
+        "9% rate on taxable income above AED 375,000",
+        "Free zone 0% rate for qualifying businesses",
+        "7 strategies: free zone benefits, expense deductions, group structures, income stream separation, double taxation agreements (130+ countries), timely filing, professional consultation",
+        "Example: AED 1M earnings — without optimization: AED 56,250 tax; with deductions: AED 4,500 tax (AED 50,000+ saved)",
+        "Late filing penalties starting at AED 10,000"
+      ],
+      "cta": "Fill the Form & Get a Response in 24 Hours"
+    },
+    {
+      "url": "https://abcapital.ae/uae-corporate-tax-voluntary-disclosure-2026/",
+      "title": "UAE Corporate Tax Voluntary Disclosure 2026 Explained Simply for Businesses",
+      "date": "February 9, 2026",
+      "primary_topic": "How voluntary disclosure works for corporate tax errors in UAE 2026",
+      "key_points": [
+        "2026 return asks: 'Has Taxable Person made error with tax impact AED 10,000 or less?'",
+        "AED 10,000 threshold is administrative guidance, NOT a legal safe harbor",
+        "Material errors require Voluntary Disclosure; immaterial ones may be corrected in future filings",
+        "Repeated small errors across periods create audit risk",
+        "5 key practical compliance actions listed"
+      ],
+      "cta": "Contact AB Capital for corporate tax return review"
+    },
+    {
+      "url": "https://abcapital.ae/uae-e-invoicing-2026/",
+      "title": "UAE E-Invoicing 2026 Complete Guide for Businesses to Stay Compliant and Avoid Penalties",
+      "date": "February 20, 2026",
+      "primary_topic": "UAE mandatory e-invoicing system requirements and timeline",
+      "key_points": [
+        "Phase 1 (large businesses >AED 50M turnover): Provider appointment July 2026, go-live January 2027",
+        "Phase 2 (SMEs): Provider appointment March 2027, full compliance July 2027",
+        "Requires machine-readable XML format, digital signatures, real-time FTA reporting",
+        "Email PDFs and Word documents do NOT qualify",
+        "Applies to VAT-registered businesses, B2B and B2G initially",
+        "Non-compliance: rejected invoices, fines, audit risk"
+      ],
+      "cta": "Contact AB Capital for e-invoicing readiness assessment"
+    },
+    {
+      "url": "https://abcapital.ae/anti-money-laundering-mistakes-to-avoid-in-business/",
+      "title": "Top 5 Anti-Money Laundering Mistakes to Avoid in Your Business in 2025",
+      "date": "January 22, 2025",
+      "primary_topic": "AML compliance mistakes for UAE businesses",
+      "key_points": [
+        "5 mistakes: no comprehensive AML policy, inadequate employee training, ignoring transaction monitoring, failure to conduct CDD, underestimating regulatory changes",
+        "Targets DNFBPs specifically",
+        "Emphasizes AML policy as mandatory"
+      ],
+      "cta": "Work with AB Capital experts for AML compliance"
+    },
+    {
+      "url": "https://abcapital.ae/uae-corporate-tax-registration-for-small-businesses/",
+      "title": "UAE Corporate Tax Registration: Do Small Businesses Need to Register in 2025",
+      "date": "June 29, 2025",
+      "primary_topic": "Whether small businesses must register for UAE corporate tax",
+      "key_points": [
+        "ALL businesses must register regardless of income level",
+        "0% on taxable income up to AED 375,000; 9% above",
+        "Free zone companies must still register even if exempt",
+        "Staggered deadlines based on license issue date",
+        "AED 10,000 penalty for late registration",
+        "Freelancers and solo consultants must also register"
+      ],
+      "cta": "Contact AB Capital for corporate tax registration"
+    }
+  ],
+  "blog_themes_dominant": [
+    "UAE corporate tax (registration, filing, optimization, deadlines)",
+    "VAT compliance (registration, deregistration, mistakes)",
+    "Business setup in Dubai (freezone vs mainland, costs)",
+    "Banking (account opening, bank selection)",
+    "UAE visa options for entrepreneurs",
+    "Low-cost business ideas in Dubai",
+    "India-UAE business connection"
+  ],
+  "blog_themes_missing": [
+    "Detailed accounting software comparison",
+    "IFRS vs local standards explanation",
+    "Audit process walkthrough",
+    "Payroll management in UAE",
+    "ESR (Economic Substance Regulations) detailed guide",
+    "Transfer pricing in UAE",
+    "Client testimonial/success story blog posts",
+    "Comparison with competitor accounting firms"
+  ],
+  "total_blog_posts_approximate": 200,
+  "most_recent_posts": [
+    "UAE E-Invoicing 2026 (Feb 2026)",
+    "VAT Registration and Deregistration: Common Mistakes (March 2026)",
+    "UAE Corporate Tax Voluntary Disclosure 2026 (Feb 2026)",
+    "Banking for DMCC Crypto License Holders: The 2026 Reality Check",
+    "Starting a Business in Dubai as a US Citizen: The 2026 Tax-Compliant Roadmap"
+  ]
+}

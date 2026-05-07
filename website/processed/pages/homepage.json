@@ -1,0 +1,136 @@
+{
+  "page_url": "https://abcapital.ae/",
+  "page_type": "homepage",
+  "primary_topic": "Low cost business setup and comprehensive business services in Dubai UAE",
+  "services_mentioned": [
+    "Business Establishment / Company Formation (Mainland, Freezone, Offshore)",
+    "Bank Account Opening",
+    "Accounting & Bookkeeping",
+    "VAT Compliance",
+    "Corporate Tax Advisory",
+    "PRO Services",
+    "Taxation & Compliance",
+    "Corporate Regulations & AML/CFT",
+    "Real Estate Advisory Services",
+    "Business Loan",
+    "Mortgage Advisory",
+    "Business Banking Solutions",
+    "Financial Projections",
+    "Dubai Customs Formation",
+    "Tax Residency Certificate"
+  ],
+  "target_audience_signals": [
+    "Foreign entrepreneurs wanting to set up in UAE",
+    "Indian NRIs and entrepreneurs (Indian market heavily targeted)",
+    "US citizens (50,000 Americans in UAE, 1,500+ US companies)",
+    "Crypto companies (650+ crypto companies in DMCC)",
+    "International businesses needing UAE presence",
+    "Existing UAE businesses needing compliance services",
+    "Companies needing corporate bank accounts"
+  ],
+  "pain_points_addressed": [
+    "Confusion about mainland vs freezone vs offshore options",
+    "Hidden fees from other consultants",
+    "Slow or failed bank account opening",
+    "Corporate tax registration complexity",
+    "High cost of business setup",
+    "Not knowing where to start with UAE company formation"
+  ],
+  "usps_and_differentiators": [
+    "10+ Years of Experience",
+    "Price Match Guarantee - will match any lower price",
+    "No Hidden Charges - clear itemized quotes upfront",
+    "FTA-approved Tax Agent (Bharat Bajaj)",
+    "3 business days for corporate bank account opening",
+    "Free Tax/VAT Session included in all packages",
+    "Dedicated personal manager for each client",
+    "One stop solution for all business needs",
+    "Flexible payment options (Tabby & Tamara)"
+  ],
+  "pricing_info": [
+    "Sharjah Freezone: AED 5,750 (0 Visa)",
+    "Rakez Freezone: AED 11,990 (1 Free Lifetime Visa)",
+    "Dubai Freezone: AED 12,500 (0 Visa)",
+    "Dubai Mainland: AED 19,990 (1 Visa)",
+    "Special Promotion: AED 8,999 with Free Visa for Life"
+  ],
+  "ctas": [
+    "Claim your Free Consultation (Worth AED 500)",
+    "Book a Call",
+    "Business Setup Cost Calculator",
+    "Connect on Whatsapp",
+    "Claim My AED 4,999 Offer",
+    "Get Started",
+    "Book a Free Appointment"
+  ],
+  "trust_signals": [
+    "FTA-approved Tax Agent status (Bharat Bajaj)",
+    "License Number 1543 from SRTIP SHARJAH",
+    "TRN Number 104126416700003",
+    "10+ years of experience",
+    "Partner bank logos (Emirates NBD, Mashreq, etc.)",
+    "AB Capital UK and AB Capital Global sister entities",
+    "Free consultation worth AED 500"
+  ],
+  "testimonials": [],
+  "stats_and_numbers": [
+    "10+ Years of Experience",
+    "1000+ business solutions",
+    "Corporate bank account in 3 business days",
+    "90 days to register for corporate tax after incorporation",
+    "50,000 Americans in UAE",
+    "1,500+ US companies in UAE",
+    "650+ crypto companies in DMCC",
+    "1,500 specialized business activities in free zones",
+    "2,500 business activities in Mainland Dubai",
+    "0% corporate tax on profits under AED 375,000",
+    "9% corporate tax on profits above AED 375,000"
+  ],
+  "team_members": [
+    {"name": "Bharat Bajaj", "title": "Founder", "bio_summary": "FTA-approved Tax Agent, 20 years finance/accounting/taxation experience, prior roles at Welspun India, Stanley Black and Decker, Deutsche Bank, Kraft n Heinz"}
+  ],
+  "contact_details": {
+    "phone": ["+971 58 561 9500", "+971 585699300"],
+    "email": ["info@abcapital.ae"],
+    "whatsapp": ["+971585699300"],
+    "address": "Office No 404, Al Tawhidi Building, Bank Street, Bur Dubai, UAE"
+  },
+  "social_media_links": {
+    "facebook": "facebook.com/ABCapitals/",
+    "instagram": "instagram.com/abcapital.ae/",
+    "linkedin": "linkedin.com/company/ab-capital-ae/",
+    "youtube": "youtube.com/@AbCapitalServices",
+    "twitter": "x.com/abcapitaldubai"
+  },
+  "external_links": ["tabby.ai", "tamara.co (payment partners)"],
+  "content_themes": [
+    "Low cost business setup",
+    "UAE company formation",
+    "Mainland vs Freezone vs Offshore comparison",
+    "Corporate tax compliance",
+    "Bank account opening",
+    "Affordable accounting services"
+  ],
+  "blog_post_details": {},
+  "raw_notable_quotes": [
+    "Low Cost Business Setup in Dubai & Expert Business Consulting",
+    "Searching for the right consultants who provide fast & affordable business setup in Dubai, UAE & who REALLY understand your requirement?",
+    "10+ Years of Empowering Entrepreneurs",
+    "Fastest Business Bank Account Setup in UAE",
+    "No Hidden Charges",
+    "Price Match Guarantee",
+    "You'll always know exactly what you're paying for, with clear itemized quotes upfront",
+    "We believe in integrity—there are absolutely no hidden fees",
+    "Found a better price elsewhere? We'll match it to ensure you get the best value",
+    "Your trusted partner for success!",
+    "Corporate bank account in as little as 3 business days",
+    "One stop solution for all your business needs"
+  ],
+  "missing_or_weak": [
+    "Counter stats show '0+' for accounts opened and companies formed (dynamic counters not loaded in scrape — actual numbers not displayed)",
+    "No explicit client count or testimonials visible in extracted content",
+    "Free Visa for Life claim needs clarification",
+    "Price asterisks suggest additional costs not shown",
+    "No pricing shown for accounting or VAT services on homepage"
+  ]
+}

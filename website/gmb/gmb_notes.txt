@@ -1,0 +1,49 @@
+GMB EXTRACTION NOTES — AB Capital Services FZE
+Date: 2026-05-07
+
+METHODS ATTEMPTED:
+1. Web search: "AB Capital Dubai abcapital.ae Google reviews rating Bharat Bajaj accounting bookkeeping VAT"
+   Result: Found references to business but no direct Google rating score or review count
+
+2. Web search: "AB Capital Services FZE Dubai Google Maps reviews rating 2024 2025 business setup accounting"
+   Result: Found Clutch.co profile (1 review, 5.0/5.0), HiDubai listing, website-embedded reviews
+
+3. Fetched HiDubai listing for reviews
+   Result: Page did not return review data in extractable format
+
+4. Fetched Clutch.co profile
+   Result: Successfully extracted 1 detailed review (see gmb_data.json)
+
+5. Website JSON-LD / structured data: The homepage contains JSON-LD business markup (license, TRN, address)
+   but no embedded Google reviews schema was found
+
+WHAT WAS FOUND:
+- Clutch.co: 5.0/5.0 rating, 1 review (October 2024) — CEO of digital marketing agency praising bank account opening service
+- Website shows embedded customer review snippets (not directly attributed to Google):
+  * "One the best business setup provider I have ever seen"
+  * "AB Capital staff is very professional, supportive and kind"
+  * "Extremely positive and successful experience"
+  * "Were very prompt and guided me correctly"
+  * "Garima completing processes successfully in record time and no hiccups"
+
+PERFORMANCE DATA FOUND IN SEARCH (source: search snippet from Insider News Times article):
+- 100+ company formations in 2025 (70+ free zone, 30+ mainland, 3 offshore)
+- 50+ audit reports delivered in 2025
+- 300+ corporate tax registrations and filings before deadlines
+- 1,950+ total business bank account openings
+- 60+ accounts opened in May 2025 alone
+- 20+ accounts opened within 2 working days (fastest batch)
+
+MANUAL STEPS NEEDED FOR FULL GMB DATA:
+1. Visit: https://www.google.com/maps/search/AB+Capital+Services+FZE+Dubai
+2. Note the star rating and total review count
+3. Read through all reviews and extract: reviewer name, date, star rating, review text
+4. Note any Q&A visible on the GMB listing
+5. Check business hours listed
+6. Note number of photos
+7. Check if there are any special attributes (e.g., "Verified Business", certifications shown)
+
+LINKEDIN DATA:
+- Company page: linkedin.com/company/ab-capital-ae/
+- Founder: linkedin.com/in/bharat-bajaj-ab-capital-dubai/
+- Manual check recommended for employee count, follower count, and post engagement

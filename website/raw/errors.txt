@@ -1,0 +1,48 @@
+ERRORS AND SKIPPED PAGES LOG
+Extraction date: 2026-05-07
+
+SKIPPED (not content pages - templates/admin):
+- https://abcapital.ae/elementor-hf/demo/
+- https://abcapital.ae/elementor-hf/demo-header/
+- https://abcapital.ae/elementor-hf/new-header/
+- https://abcapital.ae/elementor-hf/home/
+- https://abcapital.ae/elementor-hf/footer-landing/
+- https://abcapital.ae/elementor-hf/428/
+- https://abcapital.ae/elementor-hf/29/
+- https://abcapital.ae/test/
+- https://abcapital.ae/test-2/
+- https://abcapital.ae/demo/
+- https://abcapital.ae/campaign/
+- https://abcapital.ae/campaign-thankyou/
+- https://abcapital.ae/thank-you/
+- https://abcapital.ae/thank-you-2/
+- https://abcapital.ae/mpf/
+- https://abcapital.ae/new-landing/
+- https://abcapital.ae/privacy-policy/
+- https://abcapital.ae/privacy-policy-2/
+
+PAGES WITH LIMITED CONTENT RETURNED:
+- https://abcapital.ae/vat-registration-process-in-uae/ — returned informational VAT content but thin page
+- https://abcapital.ae/financial-forecast-projections/ — returned limited content, not deeply detailed
+- https://abcapital.ae/corporate-regulations-aml-cft/ — returned service overview, limited detail
+
+BLOG POSTS NOT INDIVIDUALLY SCRAPED (200 total posts, 8 scraped, remainder listed in all_urls.txt):
+Scraped key blog posts for GTM focus areas. Remaining 190+ blog posts cover: business setup ideas, visa types, free zone comparisons, banking guides, international entrepreneur guides, UAE economic news — these are primarily SEO content rather than core intelligence.
+
+GMB EXTRACTION STATUS:
+- Direct Google Maps scraping: FAILED (JavaScript-rendered, not accessible via WebFetch)
+- Google Search results scraping: PARTIAL (embedded review snippets extracted from website)
+- Clutch.co: SUCCESS (1 detailed review extracted)
+- HiDubai: FAILED (review data not returned in extractable format)
+- See gmb/gmb_data.json and gmb/gmb_notes.txt for full details and manual steps required
+
+JAVASCRIPT-RENDERED CONTENT:
+- Homepage counter statistics (companies formed, accounts opened, nationalities served) display as "0+" in extraction — these are animated counters that require JavaScript rendering. The actual figures are found in external search data and blog posts:
+  * 1,950+ bank accounts opened
+  * 100+ companies formed in 2025
+  * 300+ corporate tax registrations
+
+RATE LIMITING:
+- No rate limiting encountered during extraction
+- All pages successfully fetched with standard WebFetch tool
+- 1-second implicit delay between parallel fetches applied naturally
